@@ -1,18 +1,27 @@
 # ADR 004 · Handle embedding failures during writes
 
-**Proposed · review before implementing memorize**
+**Recording requirement confirmed · implementation under review before milestone 2**
 
-The initial flow generates an embedding before persistence. The future asynchronous flow must
-save the original even when AI is offline. Startup without an AI server is required in either case.
+## Product requirement
 
-For the first working version, validate the statement and request its embedding before opening
-a database transaction. Save the original and embedding together in one transaction. Report
-success only after commit. If inference fails, return a clear error indicating the statement was
-not saved. Roll back both inserts if either fails.
+The [first working backend](../product.md#required-behavior-for-the-first-working-version)
+must save the original statement, ID and recording time as early as possible, even when
+the embedding server is unavailable. Confirm a save only once the original is durable.
+An embedding failure must leave that memory intact. Make it searchable after recovery
+without a second submission or a change to its recording time.
 
-Every successful recording is immediately searchable, and no transaction waits on a model call.
-The cost is that an AI outage blocks recording. A user would need to keep the text and retry.
+## Trade-off
 
-If accepting notes offline is essential at launch, save originals first instead. That requires
-defining how pending memories are reported, retried and made searchable. Resolve this product
-choice before adding a worker or changing the success contract.
+The earlier proposal required a successful embedding before saving anything. It made
+every saved memory immediately searchable, but an AI outage could cost someone a
+one-time opportunity to record a thought. Preserving the original takes priority.
+Semantic recall may temporarily miss a recently saved memory.
+
+## Open for review
+
+- How should the backend report a saved memory that is still awaiting search availability?
+- How should it resume unfinished work after failures and restarts, and handle repeated submissions?
+- What can be preserved if the request itself is incomplete or storage cannot confirm a save?
+
+The [embedding storage proposal](003-embedding-storage.md) remains open. Offline mobile
+capture is a [separate future use case](../roadmap.md#later-possibilities).

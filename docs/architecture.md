@@ -85,6 +85,11 @@ two kinds of data.
 - A replaceable embedding contains the memory ID, model identifier, vector and its own creation time.
   Regenerating embeddings must preserve the original text and recording time.
 
+Recording the original must succeed during an AI outage when PostgreSQL is available.
+A saved memory can temporarily lack an embedding. The backend must make it searchable
+after recovery. The [write availability review](decisions/004-write-availability.md)
+still covers recovery and how to communicate this delay.
+
 For [recall](roadmap.md#3-recall-memories), `memory` will request a query embedding from `ai`
 and ask PostgreSQL to rank compatible embeddings by exact cosine distance. Equal dimensions
 alone cannot establish compatibility. Keep all vector comparisons in PostgreSQL. The score
@@ -113,6 +118,6 @@ use deterministic vectors. Keep live inference and provider credentials out of a
 | [001 · Deploy three modules as one application](decisions/001-module-boundaries.md) | Required · implemented in milestone 1 |
 | [002 · Rank memories in PostgreSQL](decisions/002-vector-search.md) | Required · planned for milestone 3 |
 | [003 · Store embeddings separately](decisions/003-embedding-storage.md) | Proposed · review before milestone 2 |
-| [004 · Handle embedding failures during writes](decisions/004-write-availability.md) | Proposed · review before milestone 2 |
+| [004 · Handle embedding failures during writes](decisions/004-write-availability.md) | Recording during AI outages required · implementation under review |
 | [005 · Keep startup and health independent of inference](decisions/005-startup-and-health.md) | Required · implemented in milestone 1 |
 | [006 · Use the same pgvector image for development and tests](decisions/006-postgresql-environments.md) | Implemented in milestone 1 |

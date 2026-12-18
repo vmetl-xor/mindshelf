@@ -14,5 +14,6 @@ health on the application port. Liveness reflects the application state. Readine
 requires a working database connection. Flyway runs on startup and requires PostgreSQL.
 
 A healthy application can still encounter an inference failure. The `ai` module handles
-provider details and `memory` decides how an operation should respond. The
-[write availability proposal](004-write-availability.md) remains open.
+provider details. The planned recording API in `memory` must
+[preserve recordings during AI outages](004-write-availability.md) even when semantic
+search is unavailable.

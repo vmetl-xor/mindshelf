@@ -7,8 +7,9 @@ The main use case is finding possessions without keeping a structured inventory.
 >
 > **Ask** “Where are my tire chains?”
 
-The first working REST API will return the original statement, when it was recorded and how closely it
-matches the query. A generated answer can come later.
+The first working REST API will save statements even when the embedding server is offline.
+They may become searchable later. Each match will include the original statement, when
+it was recorded and how closely it matches the query. A generated answer can come later.
 
 ## Run locally
 
@@ -94,8 +95,10 @@ Review the JUnit requirement before moving to a maintained Boot 4 line with JUni
 
 - The [requirements map](docs/requirements.md) connects each requirement to its milestone and acceptance checks.
 - [Product](docs/product.md) covers use cases, intended API responses and scope.
+- The [domain model](docs/product.md#conceptual-domain-model) and [glossary](GLOSSARY.md)
+  explain how memories support suggestions about possessions.
 - [Architecture](docs/architecture.md) defines the stack and module boundaries.
   The [decision records](docs/architecture.md#decision-records) distinguish settled choices from
-  the pending storage and write availability proposals.
+  open questions about embedding storage and recovery after outages.
 - [Roadmap](docs/roadmap.md) lists implementation steps, completion checks and questions to resolve before each step.
 - [AGENTS.md](AGENTS.md) gives repository-wide development and approval rules.
