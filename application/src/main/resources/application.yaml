@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: mindshelf
+
+server:
+  address: 127.0.0.1
+  port: 8082
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,db
+
+mindshelf:
+  embedding:
+    model:
+      id: ${EMBEDDING_MODEL:ggml-org/bge-m3-Q8_0-GGUF}
+      dimensions: ${EMBEDDING_DIMENSIONS:1024}
+    base-url: ${EMBEDDING_BASE_URL:http://localhost:8081}
+    path: ${EMBEDDING_PATH:/v1/embeddings}
+    connect-timeout: ${EMBEDDING_CONNECT_TIMEOUT:2s}
+    read-timeout: ${EMBEDDING_READ_TIMEOUT:30s}
+    api-key: ${EMBEDDING_API_KEY:}

@@ -33,8 +33,9 @@ the same possession and considering their chronology.
 
 ## Planned REST contract
 
-The following request and success examples express the intended API. IDs, times and scores are illustrative.
-The endpoints are scheduled after scaffolding.
+The running [scaffold](roadmap.md#1-scaffold-the-application) exposes health checks only.
+The examples below describe [memorize](roadmap.md#2-record-a-memory) and
+[recall](roadmap.md#3-recall-memories) as planned. IDs, times and scores are illustrative.
 
 ### Memorize · `POST /api/v1/memories`
 

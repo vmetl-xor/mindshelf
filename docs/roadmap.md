@@ -1,27 +1,21 @@
 # Implementation roadmap
 
-The current task establishes project context only. Section 12 of the initial specification describes
-the **next** task. Its build, startup and test requirements apply to milestone 1. Milestones 2 and 3
-are the proposed sequence for delivering the [first working API](product.md#planned-rest-contract).
+Milestone 1 is complete. Milestones 2 and 3 are the proposed sequence
+for delivering the [first working API](product.md#planned-rest-contract).
 
 ## 1. Scaffold the application
 
-**Resolve first** — Choose Maven coordinates and a Java package root. The working name
-`memory-assistant` does not determine these. Check stable release compatibility across Java 25,
-Spring Boot, Spring AI and JUnit 5 before pinning versions. Flag any conflict with the required stack.
+**Implemented and verified.** The [three Maven modules](architecture.md#required-module-boundaries)
+produce one executable Spring Boot application. It binds [embedding configuration](architecture.md#required-embedding-boundary),
+runs the pgvector migration and exposes Actuator health checks. The [README](../README.md#run-locally)
+provides build and startup commands.
 
-- Add the Maven Wrapper, parent POM and [three modules](architecture.md#required-module-boundaries).
-  Centralize versions and package only `application` as an executable JAR.
-- Wire Spring Boot, configuration, health endpoints and the [embedding contract](architecture.md#required-embedding-boundary).
-  Leave model calls and memory endpoints for later. Avoid placeholder responses.
-- Add `compose.yaml`, a local profile, `.env.example`, appropriate ignore rules and a Flyway
-  migration enabling pgvector. Keep the first migration independent of the memory schema.
-- Document prerequisites, selected versions, build, startup, health check and shutdown commands
-  in the README. Report the resulting structure, decisions and any limitations.
+- `./mvnw clean verify` passed. The Spring Boot test started PostgreSQL with Testcontainers,
+  verified the `vector` extension on a fresh database and exercised all three health endpoints.
+- The packaged JAR started against Compose without an AI server. Health, liveness and readiness
+  returned HTTP 200 with status `UP`. Restarting Compose and the JAR preserved the migration history.
 
-**Done when** `./mvnw clean verify` passes, a Testcontainers test verifies the extension on a
-fresh database, and a Spring Boot test verifies wiring. Also start the packaged application
-against local Compose PostgreSQL with no AI server running and check its health endpoint.
+Before a major Spring Boot upgrade, revisit the [JUnit 5 compatibility and support constraint](../README.md#project-layout-and-versions).
 
 ## 2. Record a memory
 
